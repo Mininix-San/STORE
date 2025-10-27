@@ -300,41 +300,67 @@
                 starsContainer.appendChild(star);
             }
 
-            // --- Lógica de Troca de GIFs da Star Butterfly ---
+           <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- CONFIGURAÇÃO ---
             const DURACAO_UMA_VOLTA_STAR1_MS = 2000; // Duração de 1 loop do star.gif
             const DURACAO_STAR2_MS = 2000;           // Duração total do star2.gif
+            // --- FIM DA CONFIGURAÇÃO ---
 
             const starImg1 = document.getElementById('starButterflyGif1');
             const starImg2 = document.getElementById('starButterflyGif2');
             
-            // Variável para evitar múltiplos timers se houver clique rápido ou eventos confusos
-            let gifTimer;
-
             if (starImg1 && starImg2) {
 
                 function trocarParaStar2() {
-                    clearTimeout(gifTimer); // Limpa qualquer timer anterior
-                    starImg1.style.display = 'none';
-                    starImg2.style.display = 'block';
-                    // Recarrega o GIF 2 para garantir que a animação comece do início
-                    starImg2.src = 'star2.gif?' + Date.now(); 
-                    gifTimer = setTimeout(trocarParaStar1, DURACAO_STAR2_MS);
+                    // --- ESTADO 2 (Pre-load e mostrar star2.gif) ---
+
+                    // 1. Configura o "ouvinte" (onload).
+                    // Isso só vai rodar QUANDO o star2.gif terminar de carregar.
+                    starImg2.onload = () => {
+                        // 3. (Depois que carregou) Faz a troca visual instantânea
+                        starImg1.style.display = 'none';
+                        starImg2.style.display = 'block';
+                        starImg2.onload = null; // Limpa o "ouvinte" para evitar bugs
+
+                        // 4. Agenda a próxima troca (para voltar ao star1)
+                        setTimeout(trocarParaStar1, DURACAO_STAR2_MS);
+                    };
+
+                    // 2. Manda o navegador carregar o GIF 2 (enquanto ele ainda está escondido)
+                    // O `onload` acima será disparado quando isso terminar.
+                    starImg2.src = 'star2.gif?' + Date.now();
                 }
 
                 function trocarParaStar1() {
-                    clearTimeout(gifTimer); // Limpa qualquer timer anterior
-                    starImg2.style.display = 'none';
-                    starImg1.style.display = 'block';
-                    // Recarrega o GIF 1 para garantir que a animação comece do início
-                    starImg1.src = 'star.gif?' + Date.now(); 
-                    // O GIF 1 é o padrão, fica mais tempo visível
-                    gifTimer = setTimeout(trocarParaStar2, DURACAO_UMA_VOLTA_STAR1_MS * 5); 
+                    // --- ESTADO 1 (Pre-load e mostrar star1.gif) ---
+
+                    // 1. Configura o "ouvinte" (onload) para o star1
+                    starImg1.onload = () => {
+                        // 3. (Depois que carregou) Faz a troca visual
+                        starImg2.style.display = 'none';
+                        starImg1.style.display = 'block';
+                        starImg1.onload = null; // Limpa o "ouvinte"
+
+                        // 4. Agenda a próxima troca (para ir ao star2)
+                        setTimeout(trocarParaStar2, DURACAO_UMA_VOLTA_STAR1_MS * 1);
+                    };
+
+                    // 2. Manda o navegador carregar o GIF 1 (enquanto ele ainda está escondido)
+                    starImg1.src = 'star.gif?' + Date.now();
                 }
                 
-                // Inicia o ciclo com o star.gif (GIF 1)
-                trocarParaStar1();
+                // --- INÍCIO DO CICLO ---
+                // A página começa com star.gif visível (definido no CSS).
+                // Apenas forçamos o reinício dele e agendamos a *primeira* troca.
+                
+                // Garante que o GIF 1 (que já está visível) reinicie
+                starImg1.src = 'star.gif?' + Date.now(); 
+                
+                // Agenda a primeira troca para o star2
+                setTimeout(trocarParaStar2, DURACAO_UMA_VOLTA_STAR1_MS * 1);
             }
         });
-   </script>
+    </script>
 </body>
 </html>
