@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAOSHI STORE</title>
+    <link rel="icon" type="image/png" href="favicon.png"> 
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 105, 180, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(135, 206, 235, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(218, 112, 214, 0.2) 0%, transparent 70%),
+                linear-gradient(135deg, #ff9ed2 0%, #ffd1a9 25%, #b3e5fc 50%, #e1bee7 75%, #ffb3d9 100%);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 400% 400%;
+            animation: gradientShift 20s ease infinite;
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .star {
+            position: absolute;
+            font-size: 20px;
+            animation: float 3s ease-in-out infinite;
+            text-shadow: 0 0 10px #fff, 0 0 20px #fff;
+            opacity: 0.6;
+            color: #fff; /* Adiciona cor à estrela */
+            filter: drop-shadow(0 0 5px rgba(255, 255, 0, 0.5)); /* Brilho amarelo */
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: slideDown 1s ease-out;
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 3em;
+            color: #ffff00;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            background: #ff69b4;
+            border: 8px solid #fff;
+            padding: 25px 40px;
+            display: inline-block;
+            box-shadow:
+                0 0 0 10px #ff1493,
+                0 0 0 14px #fff,
+                8px 8px 0 14px rgba(0,0,0,0.3);
+            image-rendering: pixelated;
+            -webkit-font-smoothing: none;
+            text-shadow:
+                2px 2px 0 #ff1493,
+                4px 4px 0 #000;
+            transform: rotate(-2deg);
+            position: relative;
+        }
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+            20%, 24%, 55% { opacity: 0.6; }
+        }
+        .subtitle {
+            font-size: 1.5em;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-top: 70px;
+        }
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            border: 5px solid;
+            animation: cardAppear 0.6s ease-out backwards;
+            position: relative;
+            overflow: hidden;
+        }
+        .card:nth-child(1) { border-color: #ff69b4; animation-delay: 0.2s; }
+        .card:nth-child(2) { border-color: #87ceeb; animation-delay: 0.4s; }
+        .card:nth-child(3) { border-color: #da70d6; animation-delay: 0.6s; }
+        .card:nth-child(4) { border-color: #ffd1a9; animation-delay: 0.8s; }
+
+        @keyframes cardAppear {
+            from { opacity: 0; transform: scale(0.8) rotate(-5deg); }
+            to { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+        .card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 15px 40px rgba(0,0,0,0.4); }
+        .card h2 {
+            color: #ff1493;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 2px 2px 0 #00ffff;
+            font-family: 'Press Start 2P', cursive;
+            image-rendering: pixelated;
+            -webkit-font-smoothing: none;
+            font-size: 1.5em; 
+            line-height: 1.4;
+        }
+        .card-content { color: #333; font-size: 1.1em; line-height: 1.6; text-align: center; }
+        
+        /* --- ESTILOS PARA ÍCONES DE REDES SOCIAIS --- */
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px 0;
+        }
+        .social-icons a {
+            font-size: 48px; 
+            image-rendering: pixelated;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: crisp-edges;
+            -webkit-font-smoothing: none; 
+            color: #333;
+            margin: 0 15px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .social-icons a:hover {
+            color: #ff1493;
+            transform: scale(1.1);
+        }
+        /* --- FIM DOS ESTILOS DE ÍCONES --- */
+
+        .discord-section { text-align: center; margin: 60px 0; }
+        
+        /* --- ESTILOS ATUALIZADOS DO BOTÃO DISCORD --- */
+        .discord-button {
+            display: inline-flex; 
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #7289da 0%, #5865f2 100%);
+            color: white;
+            width: 120px;  /* ALTERADO: Aumentado de 90px */
+            height: 120px; /* ALTERADO: Aumentado de 90px */
+            padding: 0; 
+            font-size: 3.5em;  /* ALTERADO: Aumentado de 2.5em */
+            text-decoration: none;
+            border-radius: 50%; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            border: 3px solid white;
+            animation: pulse 2s ease infinite;
+        }
+        /* Estilo pixelado para o ícone do Discord */
+        .discord-button i {
+            image-rendering: pixelated;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: crisp-edges;
+            -webkit-font-smoothing: none;
+        }
+        /* --- FIM DOS ESTILOS DO BOTÃO DISCORD --- */
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 0 0 rgba(255,255,255,0.7); }
+            50% { box-shadow: 0 15px 40px rgba(0,0,0,0.4), 0 0 0 15px rgba(255,255,255,0); }
+        }
+        .discord-button:hover { transform: scale(1.1) rotate(-2deg); box-shadow: 0 15px 40px rgba(0,0,0,0.5); }
+        
+        .star-butterfly {
+            position: fixed;
+            bottom: 20px;
+            right: 40px;
+            width: 350px;
+            height: auto;
+            z-index: 1000;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4));
+            display: block; 
+        }
+        .star-butterfly-2 {
+            position: fixed;
+            z-index: 1000;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4));
+            width: 592px; 
+            bottom: 24px;
+            right: 47px;
+            display: none; /* Começa escondido */
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; letter-spacing: 6px; padding: 15px 25px; }
+            .cards-container { grid-template-columns: 1fr; } 
+            .star-butterfly { width: 100px; bottom: 10px; right: 10px; }
+            /* Não esconda star-butterfly-2 aqui, deixe o JS controlar */
+            .star-butterfly-2 {
+                width: 150px; /* Ajuste o tamanho para mobile se quiser */
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <img src="star.gif" alt="Star Butterfly" class="star-butterfly" id="starButterflyGif1">
+    <img src="star2.gif" alt="Star Butterfly" class="star-butterfly-2" id="starButterflyGif2">
+    
+    <div class="container">
+        <header>
+            <h1>DAOSHI STORE</h1>
+            <p class="subtitle">O Maior Evento de Todos os Tempos!</p>
+        </header>
+        <div class="cards-container">
+            <div class="card">
+                <h2>QUEM SOMOS?</h2>
+                <div class="card-content">
+                    <p>Bem-vindos ao DAOSHI STORE! O evento mais incrível e mágico do universo! Aqui celebramos o melhor da criatividade, diversão e amizade! Prepare sua varinha e junte-se a nós nessa aventura extraordinária!</p>
+                </div>
+            </div>
+            <div class="card">
+                <h2>O QUE VENDEMOS?</h2>
+                <div class="card-content">
+                    <p>Encontre os itens mais exclusivos e encantadores! Desde varinhas mágicas personalizadas até acessórios intergalácticos, nossa loja tem tudo para você brilhar. Venha descobrir a magia em cada produto!</p>
+                </div>
+            </div>
+            <div class="card">
+                <h2>COMO FUNCIONA?</h2>
+                <div class="card-content">
+                    <p>Navegar em nossa loja é super fácil! Explore nossas categorias, adicione seus itens favoritos ao carrinho e finalize sua compra com segurança. Entregamos a magia diretamente na sua casa, em qualquer canto do multiverso!</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>NOSSAS REDES SOCIAIS</h2>
+                <div class="card-content">
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/profile.php?id=61581292253937" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/daoshi.store/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        </div>
+                </div>
+            </div>
+            
+        </div>
+        <div class="discord-section">
+            <a href="https://discord.gg/seuservidor" target="_blank" class="discord-button" id="discordBtn" aria-label="Entre no Discord!">
+                <i class="fa-brands fa-discord"></i>
+            </a>
+        </div>
+    </div>
+
+   <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Geração de Estrelas de Fundo ---
+            const starsContainer = document.getElementById('stars');
+            const numStars = 50; // Quantidade de estrelas
+
+            for (let i = 0; i < numStars; i++) {
+                const star = document.createElement('i');
+                star.className = 'star fa-solid fa-star'; // Usando ícone de estrela do Font Awesome
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.animationDelay = `${Math.random() * 3}s`; // Atraso para estrelas flutuarem em momentos diferentes
+                star.style.animationDuration = `${2 + Math.random() * 3}s`; // Duração da animação aleatória
+                star.style.fontSize = `${10 + Math.random() * 15}px`; // Tamanho aleatório
+                starsContainer.appendChild(star);
+            }
+
+            // --- Lógica de Troca de GIFs da Star Butterfly ---
+            const DURACAO_UMA_VOLTA_STAR1_MS = 2000; // Duração de 1 loop do star.gif
+            const DURACAO_STAR2_MS = 2000;           // Duração total do star2.gif
+
+            const starImg1 = document.getElementById('starButterflyGif1');
+            const starImg2 = document.getElementById('starButterflyGif2');
+            
+            // Variável para evitar múltiplos timers se houver clique rápido ou eventos confusos
+            let gifTimer;
+
+            if (starImg1 && starImg2) {
+
+                function trocarParaStar2() {
+                    clearTimeout(gifTimer); // Limpa qualquer timer anterior
+                    starImg1.style.display = 'none';
+                    starImg2.style.display = 'block';
+                    // Recarrega o GIF 2 para garantir que a animação comece do início
+                    starImg2.src = 'star2.gif?' + Date.now(); 
+                    gifTimer = setTimeout(trocarParaStar1, DURACAO_STAR2_MS);
+                }
+
+                function trocarParaStar1() {
+                    clearTimeout(gifTimer); // Limpa qualquer timer anterior
+                    starImg2.style.display = 'none';
+                    starImg1.style.display = 'block';
+                    // Recarrega o GIF 1 para garantir que a animação comece do início
+                    starImg1.src = 'star.gif?' + Date.now(); 
+                    // O GIF 1 é o padrão, fica mais tempo visível
+                    gifTimer = setTimeout(trocarParaStar2, DURACAO_UMA_VOLTA_STAR1_MS * 5); 
+                }
+                
+                // Inicia o ciclo com o star.gif (GIF 1)
+                trocarParaStar1();
+            }
+        });
+   </script>
+</body>
+</html>
